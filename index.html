@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
+  <title>Domain Intel Engine v3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><i></i></div>
+        <div class="brand-text">
+          <div class="brand-name">DIE <span>v3</span></div>
+          <div class="brand-sub">Forensic Engine</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="portfolio-scan">
+          <span class="nav-icon">🕸️</span>
+          <span class="nav-label">Portfolio Scan</span>
+        </button>
+        <button class="nav-item" data-tab="network-map">
+          <span class="nav-icon">🌐</span>
+          <span class="nav-label">Network Map</span>
+        </button>
+        <button class="nav-item" data-tab="outreach">
+          <span class="nav-icon">✉️</span>
+          <span class="nav-label">Outreach Hub</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-tab="settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </button>
+        <div class="system-status">
+          <span class="live-dot"></span>
+          <span>System Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <header class="top-bar">
+        <h2 id="page-title">Dashboard</h2>
+        <div class="top-actions"><span class="version-tag">v3.0.0</span></div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <div id="tab-dashboard" class="tab-content active">
+        <div class="hero-section">
+          <div class="hero-copy">
+            <div class="eyebrow">INFRASTRUCTURE FORENSICS PLATFORM</div>
+            <h1>Welcome back, Abe.<br>Ready to uncover <span>hidden technical debt</span>?</h1>
+            <p class="hero-description">Audit infrastructure, map networks, and pitch with evidence. The complete workflow for forensic audits and Sentinel retainers.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card"><div class="stat-value" id="stat-leads">0</div><div class="stat-label">Domains Scanned</div></div>
+            <div class="stat-card"><div class="stat-value" id="stat-risks">0</div><div class="stat-label">Critical Risks</div></div>
+            <div class="stat-card"><div class="stat-value" id="stat-revenue">$0</div><div class="stat-label">Revenue at Risk</div></div>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <h3>Quick Actions</h3>
+          <div class="action-grid">
+            <button class="action-card" data-goto="portfolio-scan">
+              <div class="action-icon">🔍</div>
+              <div class="action-title">Scan Domain</div>
+              <div class="action-desc">Single domain forensic check</div>
+            </button>
+            <button class="action-card" data-goto="portfolio-scan">
+              <div class="action-icon">🕸️</div>
+              <div class="action-title">Bulk Scan</div>
+              <div class="action-desc">Audit entire portfolios</div>
+            </button>
+            <button class="action-card" data-goto="network-map">
+              <div class="action-icon">🌐</div>
+              <div class="action-title">Network Map</div>
+              <div class="action-desc">Find shared infrastructure</div>
+            </button>
+            <button class="action-card" data-goto="outreach">
+              <div class="action-icon">✉️</div>
+              <div class="action-title">Send Pitch</div>
+              <div class="action-desc">Evidence-based outreach</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO SCAN -->
+      <div id="tab-portfolio-scan" class="tab-content">
+        <!-- Single Scan -->
+        <div class="panel full-width">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">SINGLE FORENSIC CHECK</div>
+              <h3>🔍 Quick Domain Scan</h3>
+              <p class="muted">Scan one domain instantly — no CSV needed.</p>
+            </div>
+          </div>
+          <div class="search-row">
+            <input type="text" id="single-domain-input" placeholder="e.g., floodservices.ca" />
+            <button id="single-scan-btn" class="btn-primary">⌕ Scan Domain</button>
+          </div>
+          <div id="single-scan-status" class="status-bar"></div>
+        </div>
+
+        <!-- Bulk Scan -->
+        <div class="panel full-width">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">BULK INTELLIGENCE</div>
+              <h3>🕸️ Portfolio Scan</h3>
+              <p class="muted">Upload a CSV from Maps Lead Extractor to audit entire portfolios.</p>
+            </div>
+          </div>
+          <button id="selectAndScanCsvBtn" class="btn-primary">📁 Select CSV &amp; Scan All</button>
+          <div id="bulkProgressContainer" class="progress-container hidden">
+            <div class="progress-bar"><div id="progressBar" class="progress-fill"></div></div>
+            <div id="progressText" class="progress-text">Starting scan...</div>
+          </div>
+        </div>
+
+        <!-- Detailed report view -->
+        <div id="report-view" class="report-view hidden">
+          <div class="report-topbar">
+            <div>
+              <div class="eyebrow">SCAN REPORT</div>
+              <h3 id="rDomain">—</h3>
+              <p class="muted" id="rMeta">—</p>
+            </div>
+            <div class="report-actions">
+              <button id="rCopyReportBtn" class="btn-secondary">📋 Copy JSON</button>
+              <button id="rBackBtn" class="btn-secondary">← Back to Results</button>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-tile"><span class="tile-label">DNS IPs</span><strong id="summaryDns">0</strong><span class="tile-caption">Public addresses</span></div>
+            <div class="summary-tile"><span class="tile-label">HTTPS</span><strong id="summaryHttps">N/A</strong><span class="tile-caption">Port 443 · HEAD</span></div>
+            <div class="summary-tile"><span class="tile-label">TLS</span><strong id="summaryTls">N/A</strong><span class="tile-caption" id="summaryTlsCaption">Certificate</span></div>
+            <div class="summary-tile"><span class="tile-label">Findings</span><strong id="summaryFindings">0</strong><span class="tile-caption">Items to review</span></div>
+          </div>
+
+          <div class="content-grid">
+            <div class="panel"><div class="panel-heading"><div><div class="eyebrow">01 / DNS</div><h3>DNS records</h3></div><div class="panel-icon">⌘</div></div><div id="rDnsBox" class="data-list"></div></div>
+            <div class="panel"><div class="panel-heading"><div><div class="eyebrow">02 / EMAIL</div><h3>Email authentication</h3></div><div class="panel-icon">✉</div></div><div id="rEmailBox" class="data-list"></div></div>
+            <div class="panel"><div class="panel-heading"><div><div class="eyebrow">03 / WEB</div><h3>HTTPS security headers</h3></div><div class="panel-icon">◎</div></div><div id="rHeaderBox" class="data-list"></div></div>
+            <div class="panel"><div class="panel-heading"><div><div class="eyebrow">04 / TLS</div><h3>Certificate details</h3></div><div class="panel-icon">◇</div></div><div id="rTlsBox" class="data-list"></div></div>
+          </div>
+
+          <div class="panel findings-panel">
+            <div class="panel-heading"><div><div class="eyebrow">05 / PRIORITIES</div><h3>Actionable findings</h3></div><span id="rFindingsCount" class="count-pill">0 items</span></div>
+            <ul id="rFindingsList" class="findings-list"></ul>
+          </div>
+
+          <div class="panel outreach-panel">
+            <div class="panel-heading"><div><div class="eyebrow">06 / OUTREACH</div><h3>Conversation starter</h3></div><button id="rCopyOutreachBtn" class="btn-secondary">Copy message</button></div>
+            <p class="outreach-note">Use the scan as a conversation starter. Verify findings manually before making claims.</p>
+            <textarea id="rOutreach" readonly></textarea>
+          </div>
+        </div>
+
+        <!-- Results list -->
+        <div id="bulkResults" class="hidden">
+          <div class="results-header"><h3>Scan Results</h3><button id="exportCsvBtn" class="btn-secondary">📥 Export CSV</button></div>
+          <div id="bulkResultsList" class="results-list"></div>
+        </div>
+      </div>
+
+      <!-- NETWORK MAP -->
+      <div id="tab-network-map" class="tab-content">
+        <div class="panel full-width">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">INFRASTRUCTURE INTELLIGENCE</div>
+              <h3>🌐 Network Map</h3>
+              <p class="muted">Discover shared hosting, DNS, and infrastructure patterns across your leads.</p>
+            </div>
+          </div>
+          <button id="btn-cluster" class="btn-primary">🔗 Analyze Network Clusters</button>
+          <p class="muted" style="margin-top:10px;">Requires completed portfolio scan data.</p>
+        </div>
+        <div id="clusters-container" class="clusters-grid hidden"></div>
+      </div>
+
+      <!-- OUTREACH HUB -->
+      <div id="tab-outreach" class="tab-content">
+        <div class="panel full-width">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">EVIDENCE-BASED PITCHING</div>
+              <h3>✉️ Outreach Hub</h3>
+              <p class="muted">Generate surgical pitches based on forensic findings.</p>
+            </div>
+          </div>
+          <div id="outreach-empty" class="empty-state"><p>No scan data available. Run a portfolio scan first.</p></div>
+          <div id="outreach-list" class="outreach-list hidden"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="tab-settings" class="tab-content">
+        <div class="panel full-width">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">CONFIGURATION</div>
+              <h3>⚙️ Settings</h3>
+              <p class="muted">Application information.</p>
+            </div>
+          </div>
+          <div class="settings-info">
+            <div class="info-row"><span class="info-label">Version</span><span class="info-value">3.0.0</span></div>
+            <div class="info-row"><span class="info-label">Engine</span><span class="info-value">Domain Intel Engine</span></div>
+            <div class="info-row"><span class="info-label">Author</span><span class="info-value">Muhammad Abdullah (Abe)</span></div>
+            <div class="info-row"><span class="info-label">Purpose</span><span class="info-value">Infrastructure Forensics &amp; Network Intelligence</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
