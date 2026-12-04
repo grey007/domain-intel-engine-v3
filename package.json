@@ -13,6 +13,7 @@
   },
   "scripts": {
     "start": "electron .",
+    "dist": "electron-builder"
     "test": "node --test",
     "check": "node --check main.js && node --check preload.js && node --check renderer.js",
     "build": "electron-builder --win",
